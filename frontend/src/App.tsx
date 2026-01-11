@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
-import LandingPage from "./pages/LandingPage";
+import CombinedLandingPage from "./pages/CombinedLandingPage";
 import LoginPage from "./pages/LoginPage";
 import SignupPage from "./pages/SignupPage";
 import AuthCallbackPage from "./pages/AuthCallbackPage";
@@ -21,9 +21,6 @@ import SettingsPage from "./pages/SettingsPage";
 import NotFound from "./pages/NotFound";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 import { Analytics } from "@vercel/analytics/react";
-import AgentsGrid from "./components/landing/AgentsGrid";
-import BrandVoiceEngine from "./components/landing/BrandVoiceEngine";
-import HeroSection from "./components/landing/HeroSection";
 
 const queryClient = new QueryClient();
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || "";
@@ -37,10 +34,7 @@ const App = () => (
         <BrowserRouter>
           <Routes>
             {/* Public Routes */}
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/hero" element={<HeroSection />} />
-            <Route path="/agents" element={<AgentsGrid />} />
-            <Route path="/brand" element={<BrandVoiceEngine />} />
+            <Route path="/" element={<CombinedLandingPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignupPage />} />
             <Route path="/auth/callback" element={<AuthCallbackPage />} />

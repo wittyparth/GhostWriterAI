@@ -16,7 +16,7 @@ export function BrandVoiceEngine() {
   const [technicality, setTechnicality] = useState(95);
 
   return (
-    <div className="dark min-h-screen bg-[#111c21] text-white font-display overflow-x-hidden antialiased selection:bg-[#19a1e6]/30">
+    <div className="dark min-h-screen bg-[#0B0E10] text-white font-display overflow-x-hidden antialiased selection:bg-[#0db9f2]/30">
       {/* Custom Styles */}
       <style>{`
         .glass-card {
@@ -39,7 +39,7 @@ export function BrandVoiceEngine() {
           text-shadow: 0 0 20px rgba(25, 161, 230, 0.5);
         }
 
-        .neon-blue { box-shadow: 0 0 10px #19a1e6, 0 0 20px #19a1e6; }
+        .neon-blue { box-shadow: 0 0 10px #0db9f2, 0 0 20px #0db9f2; }
         .neon-purple { box-shadow: 0 0 10px #8b5cf6, 0 0 20px #8b5cf6; }
         
         .grid-bg {
@@ -100,63 +100,30 @@ export function BrandVoiceEngine() {
         }
       `}</style>
 
-      {/* Navbar - matching AgentsGrid style */}
-      <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#111c21]/80 backdrop-blur-md">
-        <div className="flex h-16 items-center justify-between px-6 lg:px-12 max-w-7xl mx-auto w-full">
-          <Link to="/" className="flex items-center gap-3 text-white">
-            <div className="flex items-center justify-center size-8 rounded-lg bg-[#19a1e6]/20 text-[#19a1e6]">
-              <span className="material-symbols-outlined text-[20px]">smart_toy</span>
-            </div>
-            <h2 className="text-lg font-bold tracking-tight">GhostWriterAI</h2>
-          </Link>
-          <nav className="hidden md:flex items-center gap-8">
-            <Link className="text-sm font-medium text-gray-300 hover:text-white transition-colors" to="/#features">Features</Link>
-            <Link className="text-sm font-medium text-gray-300 hover:text-white transition-colors" to="/agents">Agents</Link>
-            <Link className="text-sm font-medium text-[#19a1e6] hover:text-white transition-colors" to="/brand">Brand Voice</Link>
-          </nav>
-          <div className="flex items-center gap-4">
-            {isAuthenticated ? (
-              <Link 
-                to="/app/dashboard" 
-                className="flex h-9 items-center justify-center rounded-lg bg-[#19a1e6] px-4 text-sm font-bold text-white shadow-[0_0_15px_rgba(25,161,230,0.4)] hover:shadow-[0_0_25px_rgba(25,161,230,0.6)] hover:bg-[#19a1e6]/90 transition-all"
-              >
-                Dashboard
-              </Link>
-            ) : (
-              <>
-                <Link to="/login" className="hidden md:flex text-sm font-medium text-gray-300 hover:text-white transition-colors">Log In</Link>
-                <Link 
-                  to="/signup" 
-                  className="flex h-9 items-center justify-center rounded-lg bg-[#19a1e6] px-4 text-sm font-bold text-white shadow-[0_0_15px_rgba(25,161,230,0.4)] hover:shadow-[0_0_25px_rgba(25,161,230,0.6)] hover:bg-[#19a1e6]/90 transition-all"
-                >
-                  Get Started
-                </Link>
-              </>
-            )}
-          </div>
-        </div>
-      </header>
-
       <div className="relative min-h-screen w-full flex flex-col items-center justify-center py-12 md:py-24 overflow-hidden">
         {/* Ambient Background Effects - Using AgentsGrid colors */}
         <div className="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
-          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#19a1e6]/10 rounded-full blur-[120px] mix-blend-screen"></div>
+          <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-[#0db9f2]/8 rounded-full blur-[150px] mix-blend-screen"></div>
           <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-purple-500/10 rounded-full blur-[120px] mix-blend-screen"></div>
           <div className="absolute inset-0 grid-bg opacity-20"></div>
         </div>
         
-        <div className="layout-container relative z-10 w-full max-w-[1400px] px-6 md:px-12 flex flex-col gap-16 lg:gap-24">
+        <div className="layout-container relative z-10 w-full max-w-6xl mx-auto px-6 lg:px-8 flex flex-col gap-12 lg:gap-16">
           {/* Section Header */}
           <div className="flex flex-col items-start gap-4 max-w-4xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#19a1e6]/10 border border-[#19a1e6]/20 text-xs font-bold tracking-widest uppercase text-[#19a1e6] mb-2">
-              <span className="w-2 h-2 rounded-full bg-[#19a1e6] animate-pulse"></span>
-              Brand Voice Engine v2.4
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#0db9f2]/10 border border-[#0db9f2]/30 text-xs font-bold tracking-widest uppercase text-[#0db9f2] mb-2">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0db9f2] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0db9f2]"></span>
+              </span>
+              Brand Voice Engine
             </div>
-            <h2 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.1] bg-gradient-to-r from-white via-white to-gray-500 bg-clip-text text-transparent">
-              The 27-Parameter <br/>Identity Matrix
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-white">
+              The 27-Parameter{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0db9f2] to-cyan-300">Identity Matrix</span>
             </h2>
-            <p className="text-lg md:text-xl text-gray-400 max-w-2xl font-light">
-              Forget generic LLM outputs. Our Advanced RAG Pipeline and Multi-Agent Iteration process funnel 27 distinct parameters into a bespoke engineering profile for your brand.
+            <p className="text-lg md:text-xl text-gray-400 max-w-2xl leading-relaxed">
+              Forget generic LLM outputs. Our Advanced RAG Pipeline funnels 27 distinct parameters into a bespoke profile for <span className="text-white font-medium">your unique brand voice</span>.
             </p>
           </div>
 
@@ -181,10 +148,10 @@ export function BrandVoiceEngine() {
                       <span className="text-white glow-text">We replicate your soul.</span>
                     </h1>
                     <div className="flex flex-wrap gap-3">
-                      <div className="px-3 py-1.5 rounded bg-[#19a1e6]/20 border border-[#19a1e6]/30 text-[#19a1e6] text-xs font-mono uppercase tracking-wider">
+                      <div className="px-3 py-1.5 rounded-lg bg-[#0db9f2]/20 border border-[#0db9f2]/30 text-[#0db9f2] text-xs font-mono uppercase tracking-wider">
                         Advanced RAG Pipeline
                       </div>
-                      <div className="px-3 py-1.5 rounded bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-mono uppercase tracking-wider">
+                      <div className="px-3 py-1.5 rounded-lg bg-purple-500/20 border border-purple-500/30 text-purple-400 text-xs font-mono uppercase tracking-wider">
                         Multi-Agent Iteration
                       </div>
                     </div>
@@ -195,7 +162,7 @@ export function BrandVoiceEngine() {
                     {/* Node 1 - Voice & Personality */}
                     <div className="group/node p-4 rounded-lg border border-white/5 bg-white/5 hover:bg-white/10 hover:border-[#19a1e6]/50 transition-all duration-300 cursor-default backdrop-blur-sm">
                       <div className="flex items-center gap-3 mb-2">
-                        <div className="w-8 h-8 rounded-full bg-[#19a1e6]/20 flex items-center justify-center text-[#19a1e6] border border-[#19a1e6]/20 group-hover/node:neon-blue transition-all">
+                        <div className="w-8 h-8 rounded-full bg-[#0db9f2]/20 flex items-center justify-center text-[#0db9f2] border border-[#0db9f2]/20 group-hover/node:neon-blue transition-all">
                           <span className="material-symbols-outlined text-[18px]">psychology</span>
                         </div>
                         <span className="text-sm font-bold text-gray-200">Voice & Personality</span>
@@ -203,7 +170,7 @@ export function BrandVoiceEngine() {
                       <p className="text-xs text-gray-400 group-hover/node:text-gray-300">Calibrating tone, humor, and empathy levels across 8 sub-vectors.</p>
                       {/* Hover Expand Details */}
                       <div className="h-0 overflow-hidden group-hover/node:h-auto group-hover/node:mt-3 transition-all">
-                        <div className="grid grid-cols-2 gap-2 text-[10px] text-[#19a1e6] font-mono uppercase">
+                        <div className="grid grid-cols-2 gap-2 text-[10px] text-[#0db9f2] font-mono uppercase">
                           <span>&gt; Witty: 87%</span>
                           <span>&gt; Empathetic: 42%</span>
                           <span>&gt; Directness: 90%</span>
@@ -242,7 +209,7 @@ export function BrandVoiceEngine() {
                       </div>
                       <div className="flex justify-between items-end">
                         <span className="text-xs text-gray-500 uppercase tracking-wider font-mono">Precision</span>
-                        <span className="text-xl font-bold text-[#19a1e6]">99.8%</span>
+                        <span className="text-xl font-bold text-[#0db9f2]">99.8%</span>
                       </div>
                     </div>
                   </div>
@@ -257,7 +224,7 @@ export function BrandVoiceEngine() {
                 {/* Header of Card */}
                 <div className="flex items-center justify-between mb-8">
                   <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                    <span className="material-symbols-outlined text-[#19a1e6]">tune</span>
+                    <span className="material-symbols-outlined text-[#0db9f2]">tune</span>
                     Voice Tuner
                   </h3>
                   <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-black/40 border border-white/5">
@@ -268,7 +235,7 @@ export function BrandVoiceEngine() {
 
                 {/* RAG Status Pulse */}
                 <div className="mb-8 p-4 rounded-lg bg-black/30 border border-white/5 relative overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#19a1e6]/5 to-transparent animate-shimmer"></div>
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#0db9f2]/5 to-transparent animate-shimmer"></div>
                   <div className="flex items-center gap-3 relative z-10">
                     <div className="relative w-10 h-10 flex items-center justify-center">
                       <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
@@ -280,7 +247,7 @@ export function BrandVoiceEngine() {
                           strokeWidth="3"
                         />
                         <path 
-                          className="text-[#19a1e6] animate-dash" 
+                          className="text-[#0db9f2] animate-dash" 
                           d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" 
                           fill="none" 
                           stroke="currentColor" 
@@ -304,11 +271,11 @@ export function BrandVoiceEngine() {
                   <div className="space-y-2 group">
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-300 font-medium">Formality</span>
-                      <span className="text-[#19a1e6] font-mono text-xs">{formality}/100</span>
+                      <span className="text-[#0db9f2] font-mono text-xs">{formality}/100</span>
                     </div>
                     <div className="relative h-1 w-full rounded bg-gray-700/50">
                       <div 
-                        className="absolute h-full bg-gradient-to-r from-[#19a1e6]/50 to-[#19a1e6] rounded transition-all" 
+                        className="absolute h-full bg-gradient-to-r from-[#0db9f2]/50 to-[#0db9f2] rounded transition-all" 
                         style={{ width: `${formality}%` }}
                       ></div>
                       <input 
@@ -433,7 +400,7 @@ export function BrandVoiceEngine() {
                     <div className="flex flex-col gap-1 w-full">
                       <div className="flex justify-between items-center">
                         <span className="text-xs font-bold text-white uppercase tracking-wider">Fine-Tuning</span>
-                        <span className="text-[10px] text-[#19a1e6] animate-pulse">Processing...</span>
+                        <span className="text-[10px] text-[#0db9f2] animate-pulse">Processing...</span>
                       </div>
                       <div className="text-xs text-gray-400 font-mono">
                         <span className="text-gray-600">Validator Aligning...</span> <br/>
