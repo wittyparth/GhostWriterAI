@@ -22,6 +22,8 @@ import NotFound from "./pages/NotFound";
 import { ProtectedRoute } from "./components/auth/ProtectedRoute";
 import { Analytics } from "@vercel/analytics/react";
 import AgentsGrid from "./components/landing/AgentsGrid";
+import BrandVoiceEngine from "./components/landing/BrandVoiceEngine";
+import HeroSection from "./components/landing/HeroSection";
 
 const queryClient = new QueryClient();
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || "";
@@ -36,7 +38,9 @@ const App = () => (
           <Routes>
             {/* Public Routes */}
             <Route path="/" element={<LandingPage />} />
+            <Route path="/hero" element={<HeroSection />} />
             <Route path="/agents" element={<AgentsGrid />} />
+            <Route path="/brand" element={<BrandVoiceEngine />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/signup" element={<SignupPage />} />
             <Route path="/auth/callback" element={<AuthCallbackPage />} />

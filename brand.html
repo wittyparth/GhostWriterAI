@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GhostWriterAI - Brand Voice Engine</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Noto+Sans:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#258cf4",
+                        "accent-purple": "#8b5cf6",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#0A0A0C", // Deep Onyx
+                        "glass-border": "rgba(255, 255, 255, 0.08)",
+                        "glass-bg": "rgba(20, 20, 25, 0.6)",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "mono": ["Manrope", "monospace"] // Using Manrope for mono-like feel as requested
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                    backgroundImage: {
+                        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+                        'dna-pattern': 'linear-gradient(to right, #1a1a1a 1px, transparent 1px), linear-gradient(to bottom, #1a1a1a 1px, transparent 1px)'
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(16, 20, 24, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 20px rgba(37, 140, 244, 0.5);
+        }
+
+        .dna-node {
+            position: relative;
+        }
+        .dna-node::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            filter: blur(8px);
+            opacity: 0.6;
+            z-index: -1;
+        }
+
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none; 
+            background: transparent; 
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #ffffff;
+            cursor: pointer;
+            margin-top: -6px; 
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #334155;
+            border-radius: 2px;
+        }
+
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        /* Neon Accents */
+        .neon-blue { box-shadow: 0 0 10px #258cf4, 0 0 20px #258cf4; }
+        .neon-purple { box-shadow: 0 0 10px #8b5cf6, 0 0 20px #8b5cf6; }
+        
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        }
+    </style>
+</head>
+<body class="bg-background-dark dark text-white font-display overflow-x-hidden antialiased selection:bg-primary/30">
+<div class="relative min-h-screen w-full flex flex-col items-center justify-center py-12 md:py-24 overflow-hidden">
+<!-- Ambient Background Effects -->
+<div class="absolute top-0 left-0 w-full h-full pointer-events-none z-0">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[120px] mix-blend-screen"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-accent-purple/10 rounded-full blur-[120px] mix-blend-screen"></div>
+<div class="absolute inset-0 grid-bg opacity-20"></div>
+</div>
+<div class="layout-container relative z-10 w-full max-w-[1400px] px-6 md:px-12 flex flex-col gap-16 lg:gap-24">
+<!-- Section Header -->
+<div class="flex flex-col items-start gap-4 max-w-4xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-bold tracking-widest uppercase text-primary mb-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    Brand Voice Engine v2.4
+                </div>
+<h2 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.1] bg-gradient-to-r from-white via-white to-gray-500 bg-clip-text text-transparent">
+                    The 27-Parameter <br/>Identity Matrix
+                </h2>
+<p class="text-lg md:text-xl text-gray-400 max-w-2xl font-light">
+                    Forget generic LLM outputs. Our Advanced RAG Pipeline and Multi-Agent Iteration process funnel 27 distinct parameters into a bespoke engineering profile for your brand.
+                </p>
+</div>
+<!-- Main Interactive Area -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
+<!-- Left Column: DNA Visualization -->
+<div class="lg:col-span-7 flex flex-col gap-8 relative group">
+<div class="relative h-[600px] w-full rounded-2xl border border-white/5 bg-[#0e1216] overflow-hidden p-8 flex flex-col justify-between">
+<!-- Abstract DNA visualization background -->
+<div class="absolute inset-0 opacity-40 mix-blend-overlay pointer-events-none" data-alt="Abstract glowing DNA strands weaving vertically through a dark grid" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDIyyL-n1GdXrfjXpqhCviHBoBec9P2f8WBeRjJarFonwfypHcuMKMASAmhrFyooZ031ubm7XlppuPFqODVi2Sf3XzmKlq1oH6I5xjUlEr2MyqW4Fz2mONal3p-QKmsaxOJzimbHLtilWKF2JNEz_hw9MX-9dxo3XtPVVmVoWcqbej6PFPPEt8DybqgKg5kIm4mGKsU8JdjhhqbD5tXsKk1eWJt-4yxhE3-cwacc03vDJeOILNc6TBJRteviqZ_6aMytMIcTp72vrf6');"></div>
+<!-- Content Overlay on DNA -->
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div class="space-y-6">
+<h1 class="text-4xl md:text-5xl font-bold leading-tight max-w-lg">
+                                    We don’t prompt. <br/>
+<span class="text-white glow-text">We replicate your soul.</span>
+</h1>
+<div class="flex flex-wrap gap-3">
+<div class="px-3 py-1.5 rounded bg-primary/20 border border-primary/30 text-primary text-xs font-mono uppercase tracking-wider">
+                                        Advanced RAG Pipeline
+                                    </div>
+<div class="px-3 py-1.5 rounded bg-accent-purple/20 border border-accent-purple/30 text-accent-purple text-xs font-mono uppercase tracking-wider">
+                                        Multi-Agent Iteration
+                                    </div>
+</div>
+</div>
+<!-- Interactive Nodes Overlay -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-auto">
+<!-- Node 1 -->
+<div class="group/node p-4 rounded-lg border border-white/5 bg-white/5 hover:bg-white/10 hover:border-primary/50 transition-all duration-300 cursor-default backdrop-blur-sm">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary border border-primary/20 group-hover/node:neon-blue transition-all">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+</div>
+<span class="text-sm font-bold text-gray-200">Voice &amp; Personality</span>
+</div>
+<p class="text-xs text-gray-400 group-hover/node:text-gray-300">Calibrating tone, humor, and empathy levels across 8 sub-vectors.</p>
+<!-- Hover Expand Details -->
+<div class="h-0 overflow-hidden group-hover/node:h-auto group-hover/node:mt-3 transition-all">
+<div class="grid grid-cols-2 gap-2 text-[10px] text-primary font-mono uppercase">
+<span>&gt; Witty: 87%</span>
+<span>&gt; Empathetic: 42%</span>
+<span>&gt; Directness: 90%</span>
+<span>&gt; Sarcasm: 12%</span>
+</div>
+</div>
+</div>
+<!-- Node 2 -->
+<div class="group/node p-4 rounded-lg border border-white/5 bg-white/5 hover:bg-white/10 hover:border-accent-purple/50 transition-all duration-300 cursor-default backdrop-blur-sm">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-full bg-accent-purple/20 flex items-center justify-center text-accent-purple border border-accent-purple/20 group-hover/node:neon-purple transition-all">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+</div>
+<span class="text-sm font-bold text-gray-200">Professional Context</span>
+</div>
+<p class="text-xs text-gray-400 group-hover/node:text-gray-300">Defining industry jargon, blacklist terms, and audience expectations.</p>
+</div>
+<!-- Node 3 -->
+<div class="group/node p-4 rounded-lg border border-white/5 bg-white/5 hover:bg-white/10 hover:border-blue-400/50 transition-all duration-300 cursor-default backdrop-blur-sm">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-full bg-blue-400/20 flex items-center justify-center text-blue-400 border border-blue-400/20 group-hover/node:neon-blue transition-all">
+<span class="material-symbols-outlined text-[18px]">auto_graph</span>
+</div>
+<span class="text-sm font-bold text-gray-200">Content Strategy</span>
+</div>
+<p class="text-xs text-gray-400 group-hover/node:text-gray-300">Structuring outputs for specific platform goals and engagement metrics.</p>
+</div>
+<!-- Stats Mini -->
+<div class="p-4 flex flex-col justify-center">
+<div class="flex justify-between items-end border-b border-white/10 pb-2 mb-2">
+<span class="text-xs text-gray-500 uppercase tracking-wider font-mono">Parameters</span>
+<span class="text-2xl font-bold text-white">27</span>
+</div>
+<div class="flex justify-between items-end">
+<span class="text-xs text-gray-500 uppercase tracking-wider font-mono">Precision</span>
+<span class="text-xl font-bold text-primary">99.8%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: The Voice Tuner -->
+<div class="lg:col-span-5 relative">
+<!-- Glass Card -->
+<div class="glass-card rounded-xl p-8 sticky top-10 w-full">
+<!-- Header of Card -->
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-xl font-bold text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">tune</span>
+                                Voice Tuner
+                            </h3>
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-black/40 border border-white/5">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span>
+<span class="text-[10px] font-mono uppercase text-gray-400 tracking-widest">Live Sync</span>
+</div>
+</div>
+<!-- RAG Status Pulse -->
+<div class="mb-8 p-4 rounded-lg bg-black/30 border border-white/5 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-transparent via-primary/5 to-transparent animate-[shimmer_2s_infinite]"></div>
+<div class="flex items-center gap-3 relative z-10">
+<div class="relative w-10 h-10 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-gray-800" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-primary animate-[dash_1.5s_ease-in-out_infinite]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="75, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<span class="absolute text-[10px] font-bold text-white">RAG</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-white">Retrieving Context...</span>
+<span class="text-[10px] text-gray-500 font-mono">Syncing with Knowledge Base (12ms)</span>
+</div>
+</div>
+</div>
+<!-- Sliders -->
+<div class="space-y-6">
+<!-- Slider 1 -->
+<div class="space-y-2 group">
+<div class="flex justify-between text-sm">
+<span class="text-gray-300 font-medium">Formality</span>
+<span class="text-primary font-mono text-xs">82/100</span>
+</div>
+<div class="relative h-1 w-full rounded bg-gray-700/50">
+<div class="absolute h-full bg-gradient-to-r from-primary/50 to-primary rounded w-[82%]"></div>
+<input class="absolute w-full h-full opacity-0 cursor-pointer z-10" max="100" min="0" type="range" value="82"/>
+<div class="absolute top-1/2 -translate-y-1/2 left-[82%] w-4 h-4 bg-white rounded-full shadow-[0_0_10px_rgba(255,255,255,0.5)] cursor-grab pointer-events-none"></div>
+</div>
+</div>
+<!-- Slider 2 -->
+<div class="space-y-2 group">
+<div class="flex justify-between text-sm">
+<span class="text-gray-300 font-medium">Humor &amp; Wit</span>
+<span class="text-accent-purple font-mono text-xs">45/100</span>
+</div>
+<div class="relative h-1 w-full rounded bg-gray-700/50">
+<div class="absolute h-full bg-gradient-to-r from-accent-purple/50 to-accent-purple rounded w-[45%]"></div>
+<input class="absolute w-full h-full opacity-0 cursor-pointer z-10" max="100" min="0" type="range" value="45"/>
+<div class="absolute top-1/2 -translate-y-1/2 left-[45%] w-4 h-4 bg-white rounded-full shadow-[0_0_10px_rgba(255,255,255,0.5)] cursor-grab pointer-events-none"></div>
+</div>
+</div>
+<!-- Slider 3 -->
+<div class="space-y-2 group">
+<div class="flex justify-between text-sm">
+<span class="text-gray-300 font-medium">Emotion</span>
+<span class="text-blue-400 font-mono text-xs">60/100</span>
+</div>
+<div class="relative h-1 w-full rounded bg-gray-700/50">
+<div class="absolute h-full bg-gradient-to-r from-blue-400/50 to-blue-400 rounded w-[60%]"></div>
+<input class="absolute w-full h-full opacity-0 cursor-pointer z-10" max="100" min="0" type="range" value="60"/>
+<div class="absolute top-1/2 -translate-y-1/2 left-[60%] w-4 h-4 bg-white rounded-full shadow-[0_0_10px_rgba(255,255,255,0.5)] cursor-grab pointer-events-none"></div>
+</div>
+</div>
+<!-- Slider 4 -->
+<div class="space-y-2 group">
+<div class="flex justify-between text-sm">
+<span class="text-gray-300 font-medium">Technicality</span>
+<span class="text-gray-400 font-mono text-xs">95/100</span>
+</div>
+<div class="relative h-1 w-full rounded bg-gray-700/50">
+<div class="absolute h-full bg-white rounded w-[95%]"></div>
+<input class="absolute w-full h-full opacity-0 cursor-pointer z-10" max="100" min="0" type="range" value="95"/>
+<div class="absolute top-1/2 -translate-y-1/2 left-[95%] w-4 h-4 bg-white rounded-full shadow-[0_0_10px_rgba(255,255,255,0.5)] cursor-grab pointer-events-none"></div>
+</div>
+</div>
+</div>
+<!-- Multi-Agent Progress -->
+<div class="mt-8 pt-6 border-t border-white/10">
+<div class="flex items-center gap-4">
+<!-- Circular Progress -->
+<div class="relative w-12 h-12 flex-shrink-0">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<path class="text-gray-800" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="2"></path>
+<path class="text-white animate-[dash_3s_linear_infinite]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="60, 100" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+<span class="absolute inset-0 flex items-center justify-center text-[10px] font-bold">3/5</span>
+</div>
+<div class="flex flex-col gap-1 w-full">
+<div class="flex justify-between items-center">
+<span class="text-xs font-bold text-white uppercase tracking-wider">Fine-Tuning</span>
+<span class="text-[10px] text-primary animate-pulse">Processing...</span>
+</div>
+<div class="text-xs text-gray-400 font-mono">
+<span class="text-gray-600">Validator Aligning...</span> <br/>
+<span class="text-white">Strategist Structuring...</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Animation Keyframes -->
+<style>
+        @keyframes dash {
+            0% { stroke-dasharray: 1, 100; stroke-dashoffset: 0; }
+            50% { stroke-dasharray: 50, 100; stroke-dashoffset: -35; }
+            100% { stroke-dasharray: 50, 100; stroke-dashoffset: -124; }
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+    </style>
+</body></html>

@@ -61,9 +61,9 @@ export function AgentsGrid() {
             <h2 className="text-lg font-bold tracking-tight">GhostWriterAI</h2>
           </Link>
           <nav className="hidden md:flex items-center gap-8">
-            <a className="text-sm font-medium text-gray-300 hover:text-white transition-colors" href="#features">Features</a>
-            <a className="text-sm font-medium text-gray-300 hover:text-white transition-colors" href="#agents">Agents</a>
-            <a className="text-sm font-medium text-gray-300 hover:text-white transition-colors" href="#pricing">Pricing</a>
+            <Link className="text-sm font-medium text-gray-300 hover:text-white transition-colors" to="/#features">Features</Link>
+            <Link className="text-sm font-medium text-[#19a1e6] hover:text-white transition-colors" to="/agents">Agents</Link>
+            <Link className="text-sm font-medium text-gray-300 hover:text-white transition-colors" to="/brand">Brand Voice</Link>
           </nav>
           <div className="flex items-center gap-4">
             {isAuthenticated ? (
