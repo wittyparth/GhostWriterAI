@@ -21,6 +21,8 @@ export default {
       fontFamily: {
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
         mono: ['Source Code Pro', 'ui-monospace', 'monospace'],
+        display: ['Space Grotesk', 'sans-serif'],
+        body: ['Noto Sans', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
