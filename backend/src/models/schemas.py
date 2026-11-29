@@ -253,6 +253,10 @@ class WriterOutput(BaseSchema):
     cta: str
     hashtags: list[str]
     formatting_metadata: dict[str, Any] = Field(default_factory=dict)
+    # Earlier posts the writer was allowed to build on (author memory)
+    memory_used: list[dict[str, Any]] = Field(default_factory=list)
+    # Fact check receipts: claims verified against the author's own words, and claims removed
+    fact_check: dict[str, Any] = Field(default_factory=dict)
 
 
 class VisualOutput(BaseSchema):

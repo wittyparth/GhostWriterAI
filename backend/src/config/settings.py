@@ -23,9 +23,14 @@ class Settings(BaseSettings):
 
     # ========== Gemini API Configuration ==========
     gemini_api_key: SecretStr = Field(
-        ...,
-        description="Google Gemini API key from AI Studio",
+        default=SecretStr(""),
+        description="Google Gemini API key from AI Studio (used for embeddings / gemini provider)",
     )
+
+    # ========== LLM provider (gemini | openrouter) ==========
+    llm_provider: str = Field(default="openrouter")
+    openrouter_api_key: SecretStr | None = Field(default=None)
+    openrouter_model: str = Field(default="deepseek/deepseek-chat-v3.1")
     
     # Model configuration
     gemini_model: str = Field(

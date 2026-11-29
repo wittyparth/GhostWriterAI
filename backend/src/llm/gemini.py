@@ -201,5 +201,10 @@ def get_gemini_client() -> GeminiClient:
     """Get the Gemini client singleton."""
     global _gemini_client
     if _gemini_client is None:
-        _gemini_client = GeminiClient()
+        settings = get_settings()
+        if settings.llm_provider == "openrouter" and settings.openrouter_api_key:
+            from src.llm.openrouter import OpenRouterClient
+            _gemini_client = OpenRouterClient()
+        else:
+            _gemini_client = GeminiClient()
     return _gemini_client

@@ -5,6 +5,7 @@ Endpoints for creating and managing LinkedIn posts.
 """
 
 import logging
+from datetime import datetime, timedelta
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException, Depends
@@ -31,10 +32,11 @@ router = APIRouter(prefix="/api/v1/posts", tags=["posts"])
 
 @router.get("/analytics")
 async def get_analytics(
+    days: int = 30,
     session: AsyncSession = Depends(get_session),
     user: User = Depends(get_current_user),
 ):
-    """Get analytics summary."""
+    """Get analytics summary, including a daily activity series and top posts."""
     # Total Posts
     stmt = select(func.count()).select_from(Post).where(Post.user_id == user.user_id)
     total_posts = (await session.execute(stmt)).scalar() or 0
@@ -53,7 +55,39 @@ async def get_analytics(
     statuses = (await session.execute(stmt)).all()
     status_distribution = [{"status": s or "Unknown", "count": c} for s, c in statuses]
     
+    # Daily activity (posts per day + average quality) for the selected window
+    days = max(1, min(days, 365))
+    since = datetime.utcnow() - timedelta(days=days)
+    stmt = select(Post.created_at, Post.quality_score).where(
+        Post.user_id == user.user_id, Post.created_at >= since
+    )
+    by_day: dict[str, list[float | None]] = {}
+    for created, score in (await session.execute(stmt)).all():
+        by_day.setdefault(created.strftime("%Y-%m-%d"), []).append(score)
+    daily_activity = []
+    for day in sorted(by_day):
+        scores = [x for x in by_day[day] if x is not None]
+        daily_activity.append({
+            "date": day,
+            "count": len(by_day[day]),
+            "avg_score": round(sum(scores) / len(scores), 1) if scores else None,
+        })
+
+    # Top posts by quality score
+    stmt = (
+        select(Post)
+        .where(Post.user_id == user.user_id, Post.quality_score.is_not(None))
+        .order_by(Post.quality_score.desc(), Post.created_at.desc())
+        .limit(3)
+    )
+    top_posts = [
+        {"post_id": str(p.post_id), "title": p.raw_idea, "format": p.format, "quality_score": p.quality_score}
+        for p in (await session.execute(stmt)).scalars().all()
+    ]
+
     return {
+        "daily_activity": daily_activity,
+        "top_posts": top_posts,
         "total_posts": total_posts,
         "avg_quality_score": round(avg_score, 1) if avg_score else 0.0,
         "total_impressions": 0,
@@ -192,6 +226,7 @@ async def submit_answers(
         # Save to database
         post_repo = PostRepository(session)
         post = await post_repo.create(
+            post_id=UUID(post_id),
             user_id=user.user_id,
             raw_idea=state["raw_idea"],
             final_content=_build_final_content(final_state.get("final_post", {})),

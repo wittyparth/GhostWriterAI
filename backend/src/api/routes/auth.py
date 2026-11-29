@@ -199,6 +199,10 @@ async def register(
             detail="Email already registered"
         )
     
+    # Without SMTP credentials no verification mail can ever be delivered,
+    # so auto-verify (local/dev setups) instead of locking users out.
+    smtp_configured = bool(settings.smtp_user and settings.smtp_password)
+
     # Generate verification token
     verification_token = uuid4().hex
     token_expiry = datetime.utcnow() + timedelta(hours=24)
@@ -208,8 +212,8 @@ async def register(
         name=request.name,
         email=request.email,
         linkedin_profile_url=hash_password(request.password),
-        is_verified=False,
-        verification_token=verification_token,
+        is_verified=not smtp_configured,
+        verification_token=verification_token if smtp_configured else None,
         verification_token_expires_at=token_expiry
     )
     
@@ -217,6 +221,10 @@ async def register(
     await session.commit()
     await session.refresh(user)
     
+    if not smtp_configured:
+        logger.info(f"SMTP not configured; auto-verified {user.email}")
+        return {"message": "Registration successful. You can sign in now."}
+
     # Send verification email
     try:
         email_service = EmailService()

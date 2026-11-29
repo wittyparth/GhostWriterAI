@@ -28,6 +28,7 @@ from src.api.routes.streaming import router as streaming_router
 from src.api.routes.history import router as history_router
 from src.api.routes.auth import router as auth_router
 from src.api.routes.brand_profile import router as brand_profile_router
+from src.api.routes.studio import router as studio_router
 from src.api.middleware.rate_limit import RateLimitMiddleware
 from src.services.health import get_health_service
 from src.services.cache import get_cache_service
@@ -91,6 +92,7 @@ app.include_router(posts_router)
 app.include_router(streaming_router)
 app.include_router(history_router)
 app.include_router(brand_profile_router)
+app.include_router(studio_router)
 
 
 @app.get("/health", response_model=HealthResponse, tags=["system"])

@@ -18,6 +18,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
 from src.database import get_session
+from src.database.connection import get_db_manager
+from src.services.memory import recall
 from src.database.repositories.base import PostRepository
 from src.database.models import User
 from src.api.routes.auth import get_current_user
@@ -66,7 +68,13 @@ async def _stream_events(
                 
                 yield _format_sse_event(event.to_dict(), event.event_type)
                 
-                if event.event_type == "complete":
+                # The tracker emits its own bare "complete" first; only the route's final event
+                # (carrying a status such as completed / awaiting_answers) ends the stream.
+                if event.event_type == "complete" and (event.data or {}).get("status") in (
+                    "completed",
+                    "awaiting_answers",
+                    "failed",
+                ):
                     break
                     
             except asyncio.TimeoutError:
@@ -80,6 +88,25 @@ async def _stream_events(
 
 
 from src.config.settings import get_settings
+
+
+async def _run_with_own_session(task_fn, session) -> None:
+    """Run a background task and always commit/close the session it owns.
+
+    The request-scoped session closes as soon as the HTTP handler returns, so
+    long-running background generation must use its own session.
+    """
+    try:
+        await task_fn()
+    finally:
+        try:
+            await session.commit()
+        except Exception as e:  # pragma: no cover
+            logger.warning(f"Final commit failed: {e}")
+            await session.rollback()
+        finally:
+            await session.close()
+
 
 @router.post("/generate/stream")
 async def generate_post_with_stream(
@@ -127,6 +154,8 @@ async def generate_post_with_stream(
     brand_profile = {}
     if profile:
         brand_profile = {
+            "sample_posts": profile.sample_posts or [],
+            "voice_dna": (profile.tone_preferences or {}).get("voice_dna"),
             "professional_title": profile.professional_title,
             "industry": profile.industry,
             "years_of_experience": profile.years_of_experience,
@@ -151,6 +180,13 @@ async def generate_post_with_stream(
             "personal_experiences": profile.personal_experiences or [],
         }
     
+    # Author memory: recall earlier posts relevant to this idea so the new post can build on them
+    try:
+        brand_profile["memory"] = await recall(session, user.user_id, request.raw_idea, k=2)
+    except Exception as e:
+        logger.warning(f"Memory recall failed: {e}")
+        brand_profile["memory"] = []
+
     # Initialize history service
     history_service = HistoryService(session)
     
@@ -160,6 +196,7 @@ async def generate_post_with_stream(
         # Save event to history
         try:
             await history_service.save_event(post_id, event)
+            await session.commit()
         except Exception as e:
             logger.warning(f"Failed to save event to history: {e}")
     
@@ -247,6 +284,7 @@ async def generate_post_with_stream(
                 )
                 
                 # Waiting for user answers
+                await session.commit()
                 await events_queue.put(AgentEvent(
                     event_type="complete",
                     agent_name="system",
@@ -279,8 +317,12 @@ async def generate_post_with_stream(
     tracker = get_tracker(post_id)
     tracker.on_event(event_callback)
     
+    # Background task owns its session (request session closes on return)
+    session = get_db_manager().session_factory()
+    history_service = HistoryService(session)
+
     # Start generation in background
-    asyncio.create_task(run_generation_task())
+    asyncio.create_task(_run_with_own_session(run_generation_task, session))
     
     # Return SSE stream
     return StreamingResponse(
@@ -356,6 +398,7 @@ async def submit_answers_with_stream(
         # Save event to history
         try:
             await history_service.save_event(post_id, event)
+            await session.commit()
         except Exception as e:
             logger.warning(f"Failed to save event to history: {e}")
     
@@ -426,6 +469,8 @@ async def submit_answers_with_stream(
                 revision_count=final_state.get("revision_count", 0),
             )
             
+            await session.commit()
+
             # Clean up
             del _tracked_states[post_id]
             remove_tracker(post_id)
@@ -464,8 +509,12 @@ async def submit_answers_with_stream(
     tracker = get_tracker(post_id)
     tracker.on_event(event_callback)
     
+    # Background task owns its session (request session closes on return)
+    session = get_db_manager().session_factory()
+    history_service = HistoryService(session)
+
     # Start continuation in background
-    asyncio.create_task(continue_generation_task())
+    asyncio.create_task(_run_with_own_session(continue_generation_task, session))
     
     return StreamingResponse(
         _stream_events(post_id, events_queue),
