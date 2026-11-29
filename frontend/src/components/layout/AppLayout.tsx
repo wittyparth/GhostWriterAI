@@ -14,6 +14,7 @@ import {
   X,
   ChevronLeft,
   Home,
+  Layers,
 } from "lucide-react";
 import { useState } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -23,6 +24,7 @@ import { CreditDisplay } from "@/components/shared/CreditDisplay";
 const navItems = [
   { to: "/app/dashboard", icon: LayoutDashboard, label: "Dashboard" },
   { to: "/app/generate", icon: Sparkles, label: "New Post" },
+  { to: "/app/series", icon: Layers, label: "Series Planner" },
   { to: "/app/generations", icon: History, label: "Generation History" },
   { to: "/app/posts", icon: FileText, label: "Post Library" },
   { to: "/app/brand-profile", icon: User, label: "Brand Profile" },
@@ -200,7 +202,7 @@ export default function AppLayout() {
           sidebarCollapsed ? "lg:ml-16" : "lg:ml-60"
         )}
       >
-        <div className="p-6 lg:p-8 max-w-7xl flex-1">
+        <div className="p-6 lg:p-8 max-w-7xl w-full mx-auto flex-1">
           <Outlet />
         </div>
         <footer className="py-6 border-t border-border mt-auto">

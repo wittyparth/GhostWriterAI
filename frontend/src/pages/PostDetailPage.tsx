@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Card } from "@/components/ui/card";
@@ -29,6 +29,7 @@ export default function PostDetailPage() {
   const queryClient = useQueryClient();
   const [currentStep, setCurrentStep] = useState<GenerationStep>("validator");
   const [selectedHookIndex, setSelectedHookIndex] = useState(0);
+  const openedAtResult = useRef(false);
 
   // Determine which ID to use - could be from /posts/:postId or /generations/:generationId
   const historyId = generationId || postId;
@@ -48,6 +49,14 @@ export default function PostDetailPage() {
     },
     enabled: !!historyId,
   });
+
+  // Completed posts should open on the finished post, not on the first pipeline step
+  useEffect(() => {
+    if (history?.status === "completed" && !openedAtResult.current) {
+      openedAtResult.current = true;
+      setCurrentStep("review");
+    }
+  }, [history?.status]);
 
   // Update selected hook mutation
   const updateHookMutation = useMutation({
@@ -156,6 +165,8 @@ export default function PostDetailPage() {
     cta: history.writer_output?.cta || history.final_post?.cta || "",
     hashtags: history.writer_output?.hashtags || history.final_post?.hashtags || [],
     formatting_metadata: history.writer_output?.formatting_metadata || {},
+    memory_used: history.writer_output?.memory_used || [],
+    fact_check: history.writer_output?.fact_check || {},
   };
 
   const optimizerOutput = {
@@ -186,7 +197,7 @@ export default function PostDetailPage() {
       case "optimizer":
         return <OptimizerStep agentState={completedAgent} output={optimizerOutput} />;
       case "review":
-        return <ReviewStep writerOutput={writerOutput} optimizerOutput={optimizerOutput} selectedHookIndex={history.selected_hook_index || selectedHookIndex} onStartOver={() => navigate("/app/generate")} />;
+        return <ReviewStep writerOutput={writerOutput} optimizerOutput={optimizerOutput} visualOutput={history.visual_output} selectedHookIndex={history.selected_hook_index || selectedHookIndex} onStartOver={() => navigate("/app/generate")} />;
       default:
         return null;
     }

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Copy, Calendar, Download, RefreshCw, Star, Globe, ThumbsUp, MessageCircle, Repeat2, Send, Check } from "lucide-react";
+import { Copy, Download, RefreshCw, Star, Globe, ThumbsUp, MessageCircle, Repeat2, Send, Check } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -7,6 +7,14 @@ import { Progress } from "@/components/ui/progress";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { useGenerationStore, WriterOutput, OptimizerOutput } from "@/stores/generationStore";
+import { useAuthStore } from "@/stores/authStore";
+import { useQuery } from "@tanstack/react-query";
+import { getBrandProfile } from "@/services/brandProfile";
+import { CarouselPreview } from "@/components/post-generator/CarouselPreview";
+import { MemoryAndFacts } from "@/components/post-generator/MemoryAndFacts";
+
+/** The API returns fractions (0.045); show percentages. */
+const pct = (v: number) => (v <= 1 ? v * 100 : v);
 
 interface ReviewStepProps {
   onStartOver: () => void;
@@ -14,15 +22,22 @@ interface ReviewStepProps {
   writerOutput?: WriterOutput;
   optimizerOutput?: OptimizerOutput;
   selectedHookIndex?: number;
+  visualOutput?: Record<string, any> | null;
 }
 
 export function ReviewStep({ 
   onStartOver,
   writerOutput: propWriterOutput,
   optimizerOutput: propOptimizerOutput,
-  selectedHookIndex: propSelectedHookIndex 
+  selectedHookIndex: propSelectedHookIndex,
+  visualOutput: propVisualOutput,
 }: ReviewStepProps) {
   const store = useGenerationStore();
+  const user = useAuthStore((st) => st.user);
+  const { data: profile } = useQuery({ queryKey: ["brandProfile"], queryFn: getBrandProfile, staleTime: 60_000 });
+  const visualOutput = propVisualOutput ?? store.visualOutput;
+  const authorName = user?.name || "Your Name";
+  const authorTitle = [profile?.professional_title, profile?.company_name].filter(Boolean).join(" at ") || "Your Title";
   
   // Use props if provided (history view), otherwise use store
   const writerOutput = propWriterOutput ?? store.writerOutput;
@@ -41,6 +56,17 @@ export function ReviewStep({
   const selectedHook = writerOutput.hooks[selectedHookIndex];
   const fullPost = `${selectedHook.text}\n\n${writerOutput.body_content}\n\n${writerOutput.cta}\n\n${writerOutput.hashtags.map(t => `#${t}`).join(" ")}`;
   
+  const exportPost = () => {
+    const blob = new Blob([fullPost + "\n"], { type: "text/markdown" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "linkedin-post.md";
+    a.click();
+    URL.revokeObjectURL(url);
+    toast.success("Post exported as linkedin-post.md");
+  };
+
   const copyToClipboard = () => {
     navigator.clipboard.writeText(fullPost);
     toast.success("Post copied to clipboard!");
@@ -70,6 +96,8 @@ export function ReviewStep({
           </div>
         </Card>
         
+        <MemoryAndFacts memory={writerOutput.memory_used} factCheck={writerOutput.fact_check} />
+
         {/* Hook Selection */}
         <Card className="p-4">
           <h3 className="text-sm font-medium text-muted-foreground mb-3">Select Hook</h3>
@@ -140,9 +168,9 @@ export function ReviewStep({
           </div>
         </Card>
         
-        {/* Predicted Performance */}
+        {/* Estimated Performance (model estimate) */}
         <Card className="p-4">
-          <h3 className="text-sm font-medium text-muted-foreground mb-3">Predicted Performance</h3>
+          <h3 className="text-sm font-medium text-muted-foreground mb-3">Estimated Performance (model estimate)</h3>
           <div className="grid grid-cols-2 gap-3">
             <div className="text-center p-3 rounded-md bg-muted/30">
               <div className="text-lg font-semibold font-mono">
@@ -152,7 +180,7 @@ export function ReviewStep({
             </div>
             <div className="text-center p-3 rounded-md bg-muted/30">
               <div className="text-lg font-semibold font-mono">
-                {optimizerOutput.predicted_engagement_rate.toFixed(1)}%
+                {pct(optimizerOutput.predicted_engagement_rate).toFixed(1)}%
               </div>
               <div className="text-xs text-muted-foreground">Engagement Rate</div>
             </div>
@@ -164,10 +192,7 @@ export function ReviewStep({
           <Button onClick={copyToClipboard} className="gap-2">
             <Copy className="h-4 w-4" /> Copy Post
           </Button>
-          <Button variant="outline" className="gap-2">
-            <Calendar className="h-4 w-4" /> Schedule
-          </Button>
-          <Button variant="outline" className="gap-2">
+          <Button variant="outline" onClick={exportPost} className="gap-2">
             <Download className="h-4 w-4" /> Export
           </Button>
           <Button variant="ghost" onClick={onStartOver} className="gap-2">
@@ -183,11 +208,13 @@ export function ReviewStep({
         <Card className="overflow-hidden">
           {/* Profile Header */}
           <div className="p-4 border-b flex items-center gap-3">
-            <div className="h-11 w-11 rounded-full bg-gradient-to-br from-primary/80 to-primary" />
+            <div className="h-11 w-11 rounded-full bg-gradient-to-br from-primary/80 to-primary flex items-center justify-center text-primary-foreground font-semibold">
+              {authorName.charAt(0)}
+            </div>
             <div className="flex-1">
-              <div className="font-medium text-sm">Your Name</div>
+              <div className="font-medium text-sm">{authorName}</div>
               <div className="text-xs text-muted-foreground flex items-center gap-1">
-                Your Title • Just now • <Globe className="h-3 w-3" />
+                {authorTitle} • Just now • <Globe className="h-3 w-3" />
               </div>
             </div>
           </div>
@@ -209,11 +236,7 @@ export function ReviewStep({
           
           {/* Engagement Bar */}
           <div className="px-4 py-2 border-t">
-            <div className="flex items-center gap-4 text-xs text-muted-foreground mb-2">
-              <span>👍 12</span>
-              <span>3 comments</span>
-            </div>
-            <div className="flex items-center justify-between border-t pt-2 text-xs">
+            <div className="flex items-center justify-between text-xs">
               <button className="flex items-center gap-1.5 px-3 py-1.5 rounded hover:bg-muted transition-colors">
                 <ThumbsUp className="h-4 w-4" /> Like
               </button>
@@ -230,6 +253,13 @@ export function ReviewStep({
           </div>
         </Card>
         
+        <CarouselPreview
+          visualOutput={visualOutput}
+          authorName={authorName}
+          authorTitle={authorTitle}
+          brandColors={profile?.brand_colors}
+        />
+
         {/* Post Stats */}
         <Card className="p-3">
           <div className="grid grid-cols-3 gap-3 text-center text-sm">

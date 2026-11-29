@@ -17,8 +17,10 @@ export interface AnalyticsData {
   engagement_rate: number;
   format_distribution: { name: string; value: number }[];
   status_distribution: { status: string; count: number }[];
+  daily_activity?: { date: string; count: number; avg_score: number | null }[];
+  top_posts?: { post_id: string; title: string; format: string | null; quality_score: number }[];
 }
 
-export async function getAnalytics(): Promise<AnalyticsData> {
-  return authFetch<AnalyticsData>('/api/v1/posts/analytics');
+export async function getAnalytics(days = 30): Promise<AnalyticsData> {
+  return authFetch<AnalyticsData>(`/api/v1/posts/analytics?days=${days}`);
 }

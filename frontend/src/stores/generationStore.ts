@@ -47,6 +47,8 @@ export interface WriterOutput {
     reading_time_seconds: number;
     line_count: number;
   };
+  memory_used?: { post_id: string; title: string; date: string; snippet: string }[];
+  fact_check?: { verified?: { claim: string; source: string }[]; removed?: string[] };
 }
 
 export interface SlideSpec {

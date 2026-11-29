@@ -12,6 +12,7 @@ import VerifyEmailPage from "./pages/VerifyEmailPage";
 import AppLayout from "./components/layout/AppLayout";
 import DashboardPage from "./pages/DashboardPage";
 import PostGeneratorPage from "./pages/PostGeneratorPage";
+import SeriesPage from "./pages/SeriesPage";
 import PostHistoryPage from "./pages/PostHistoryPage";
 import PostDetailPage from "./pages/PostDetailPage";
 import GenerationHistoryPage from "./pages/GenerationHistoryPage";
@@ -49,6 +50,7 @@ const App = () => (
               <Route index element={<Navigate to="/app/dashboard" replace />} />
               <Route path="dashboard" element={<DashboardPage />} />
               <Route path="generate" element={<PostGeneratorPage />} />
+              <Route path="series" element={<SeriesPage />} />
               <Route path="generations" element={<GenerationHistoryPage />} />
               <Route path="generations/:generationId" element={<PostDetailPage />} />
               <Route path="posts" element={<PostHistoryPage />} />

@@ -6,6 +6,9 @@ import { cn } from "@/lib/utils";
 import { useGenerationStore, OptimizerOutput, AgentExecution } from "@/stores/generationStore";
 import { AgentPageLayout } from "../AgentPageLayout";
 
+/** The API returns fractions (0.045); show percentages. */
+const pct = (v: number) => (v <= 1 ? v * 100 : v);
+
 interface OptimizerStepProps {
   // Optional props for history view
   agentState?: AgentExecution;
@@ -92,7 +95,7 @@ export function OptimizerStep({ agentState: propAgentState, output: propOutput }
           {/* Predictions */}
           <Card className="p-4">
             <h3 className="text-sm font-medium text-muted-foreground mb-4 flex items-center gap-2">
-              <BarChart3 className="h-4 w-4" /> Predicted Performance
+              <BarChart3 className="h-4 w-4" /> Estimated Performance (model estimate)
             </h3>
             <div className="grid grid-cols-3 gap-4">
               <div className="text-center p-3 rounded-md bg-muted/30">
@@ -109,7 +112,7 @@ export function OptimizerStep({ agentState: propAgentState, output: propOutput }
               </div>
               <div className="text-center p-3 rounded-md bg-muted/30">
                 <div className="text-lg font-semibold font-mono">
-                  {optimizerOutput.predicted_engagement_rate.toFixed(1)}%
+                  {pct(optimizerOutput.predicted_engagement_rate).toFixed(1)}%
                 </div>
                 <div className="text-xs text-muted-foreground">Engagement</div>
               </div>
@@ -121,10 +124,10 @@ export function OptimizerStep({ agentState: propAgentState, output: propOutput }
                 <div className="w-16 h-1.5 bg-muted rounded-full overflow-hidden">
                   <div 
                     className="h-full bg-primary rounded-full"
-                    style={{ width: `${optimizerOutput.confidence}%` }}
+                    style={{ width: `${pct(optimizerOutput.confidence)}%` }}
                   />
                 </div>
-                <span className="font-mono">{optimizerOutput.confidence}%</span>
+                <span className="font-mono">{Math.round(pct(optimizerOutput.confidence))}%</span>
               </div>
             </div>
           </Card>

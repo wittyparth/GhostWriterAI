@@ -28,6 +28,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { toast } from "sonner";
+import { VoiceDnaCard } from "@/components/shared/VoiceDnaCard";
 import { 
   getBrandProfile, 
   updateBrandProfile, 
@@ -362,7 +363,7 @@ export default function BrandProfilePage() {
                         <SelectValue placeholder="Select your industry" />
                       </SelectTrigger>
                       <SelectContent>
-                        {industries.map((industry) => (
+                        {(form.industry && !industries.includes(form.industry) ? [form.industry, ...industries] : industries).map((industry) => (
                           <SelectItem key={industry} value={industry}>{industry}</SelectItem>
                         ))}
                       </SelectContent>
@@ -629,6 +630,8 @@ export default function BrandProfilePage() {
               </CardContent>
             </Card>
           </motion.div>
+        
+          <div className="mt-6"><VoiceDnaCard /></div>
         </TabsContent>
 
         {/* Goals Tab */}

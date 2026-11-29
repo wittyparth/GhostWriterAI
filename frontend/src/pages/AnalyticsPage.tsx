@@ -16,9 +16,10 @@ import {
 export default function AnalyticsPage() {
   const [timeRange, setTimeRange] = useState("30d");
   
+  const days = parseInt(timeRange, 10) || 30;
   const { data, isLoading } = useQuery({
-    queryKey: ['analytics'],
-    queryFn: getAnalytics,
+    queryKey: ['analytics', days],
+    queryFn: () => getAnalytics(days),
     refetchInterval: 30000,
   });
 
@@ -121,8 +122,12 @@ export default function AnalyticsPage() {
   }));
 
   const statusDistribution = data?.status_distribution || [];
-  const topPosts: any[] = []; // No top posts endpoint yet
-  const chartData: any[] = []; // No daily activity endpoint yet
+  const topPosts = (data?.top_posts ?? []).map((p) => ({ idea: p.title, score: p.quality_score }));
+  const chartData = (data?.daily_activity ?? []).map((d) => ({
+    date: new Date(`${d.date}T00:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+    count: d.count,
+    avg_score: d.avg_score,
+  }));
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
@@ -263,12 +268,12 @@ export default function AnalyticsPage() {
                 {statusDistribution.length > 0 ? statusDistribution.map((item) => (
                   <div key={item.status}>
                     <div className="flex justify-between text-sm mb-1">
-                      <span className="text-muted-foreground">{item.status}</span>
+                      <span className="text-muted-foreground capitalize">{item.status}</span>
                       <span className="font-medium">{item.count}</span>
                     </div>
                     <div className="h-2 bg-muted rounded-full overflow-hidden">
                       <div 
-                        className={`h-full rounded-full ${item.status === "Completed" ? "bg-success" : item.status === "Processing" ? "bg-primary" : item.status === "Pending" ? "bg-warning" : "bg-destructive"}`} 
+                        className={`h-full rounded-full ${item.status.toLowerCase() === "completed" ? "bg-success" : item.status.toLowerCase() === "processing" ? "bg-primary" : item.status.toLowerCase() === "pending" ? "bg-warning" : "bg-destructive"}`} 
                         style={{ width: `${(item.count / (data?.total_posts || 1)) * 100}%` }} 
                       />
                     </div>
