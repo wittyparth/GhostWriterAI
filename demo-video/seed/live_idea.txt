@@ -1,0 +1,1 @@
+I fine-tuned a 1.5B text-to-SQL model on a free Colab GPU for $0 and accuracy on unseen databases went from 54.6% to 62.4%.

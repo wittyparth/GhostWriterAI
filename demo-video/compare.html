@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  *{box-sizing:border-box;margin:0}
+  body{background:#080c16;color:#e8ecf6;font-family:Inter,system-ui,sans-serif;width:1920px;height:1080px;overflow:hidden;padding:56px 72px}
+  h1{font-size:46px;font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+  .sub{color:#8b95b0;font-size:24px;margin-bottom:34px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:44px;height:700px}
+  .card{border-radius:22px;padding:30px 36px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+  .generic{background:#101523;border:1px solid #2a3150}
+  .mine{background:linear-gradient(180deg,#0e1c2e,#0b1424);border:1px solid #1f6f9a;opacity:.18;transition:opacity .9s}
+  .show-mine .mine{opacity:1}
+  .tag{font:600 19px/1 ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+  .generic .tag{color:#f59e8b}.mine .tag{color:#38bdf8}
+  .post{white-space:pre-wrap;font-size:21px;line-height:1.5;color:#d5dbec;flex:1;overflow:hidden}
+  .mine .post{font-size:22px;color:#e8ecf6}
+  mark{background:transparent;color:inherit;border-bottom:3px solid transparent;transition:all .5s}
+  .show-flags mark{background:#7f1d1d55;border-bottom-color:#f87171;color:#fecaca}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;min-height:46px}
+  .b{font-size:19px;padding:9px 16px;border-radius:999px;opacity:0;transform:translateY(8px);transition:all .5s}
+  .generic .b{background:#7f1d1d44;color:#fca5a5;border:1px solid #b9444455}
+  .mine .b{background:#064e3b55;color:#6ee7b7;border:1px solid #10b98155}
+  .show-flags .generic .b{opacity:1;transform:none}
+  .show-mine .mine .b{opacity:1;transform:none}
+  .b:nth-child(2){transition-delay:.35s}.b:nth-child(3){transition-delay:.7s}.b:nth-child(4){transition-delay:1.05s}
+</style></head>
+<body>
+  <h1>Same model. Same idea. Very different post.</h1>
+  <div class="sub">Left: a plain prompt, no profile. Right: GhostWriter AI with the author's brand profile.</div>
+  <div class="cols">
+    <div class="card generic">
+      <div class="tag">Plain prompt · no profile</div>
+      <div class="post" id="g">{{GENERIC}}</div>
+      <div class="badges">{{GBADGES}}</div>
+    </div>
+    <div class="card mine">
+      <div class="tag">GhostWriter AI · brand profile + 5 agents</div>
+      <div class="post" id="m">{{MINE}}</div>
+      <div class="badges">{{BADGES}}</div>
+    </div>
+  </div>
+<script type="application/json" id="flags">{{FLAGS}}</script>
+<script>
+  const flags=JSON.parse(document.getElementById('flags').textContent);
+  const g=document.getElementById('g');
+  for(const w of flags){ if(w) g.innerHTML=g.innerHTML.replace(w,'<mark>'+w+'</mark>'); }
+  g.innerHTML=g.innerHTML.replace(/(#\w+(?:\s+#\w+){3,})/,'<mark>$1</mark>');
+</script>
+</body></html>

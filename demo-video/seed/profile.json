@@ -1,0 +1,40 @@
+{
+  "professional_title": "Full Stack Engineer · AI & LLM Systems",
+  "industry": "AI / Software Engineering",
+  "years_of_experience": 1,
+  "content_pillars": [
+    {"id": "p1", "name": "Building LLM Systems", "description": "Agents, RAG, voice and text-to-SQL that survive production", "color": "#38bdf8"},
+    {"id": "p2", "name": "Honest Evals", "description": "Real numbers, real baselines, and what did not improve", "color": "#a78bfa"},
+    {"id": "p3", "name": "Shipping in Public", "description": "Solo builds, trade-offs and lessons from shipping fast", "color": "#fbbf24"}
+  ],
+  "target_audience": "AI engineers, engineering managers and founders building with LLMs, especially in India's startup ecosystem",
+  "audience_pain_points": ["LLM demos that fall apart in production", "agents that claim success without proof", "no way to tell if a fine-tune actually helped", "hard rules like opt-outs and SQL safety left to the model"],
+  "desired_outcome": "Readers comment with how they evaluate their own LLM systems and reach out to collaborate or hire",
+  "expertise_areas": ["LLM agents and RAG", "voice agents", "text-to-SQL", "QLoRA fine-tuning", "AWS serverless backends", "FastAPI and Next.js"],
+  "brand_voice": "Plain-spoken, evidence-first and honest about limits. Reports what did not work as readily as what did. Models handle judgment calls; hard rules live in testable code.",
+  "writing_style": "story-driven",
+  "personality_traits": ["curious", "candid", "builder", "humble about results"],
+  "words_to_use": ["I measured", "here is what actually changed"],
+  "words_to_avoid": ["game-changer", "revolutionary", "10x", "unlock", "supercharge", "groundbreaking"],
+  "voice_tone": {"formality": 35, "humor": 25, "emotion": 50, "technicality": 70},
+  "primary_goal": "thought_leadership",
+  "posting_frequency": "3x_week",
+  "ideal_engagement_type": "comments",
+  "unique_positioning": "The engineer who shows the receipts: real baselines, real caveats, and hard rules enforced in code instead of trusted to a model",
+  "unique_story": "IIT (ISM) Dhanbad electrical engineering graduate who moved into AI engineering, shipped a customer-facing voice agent block used across 6+ projects, and builds LLM systems solo on the side",
+  "unique_perspective": "Never trust an agent's claim of success. Verify it with tests, caps and deterministic checks, and keep the model on judgment calls only",
+  "achievements": [
+    "Delivered 7+ customer AI prototypes in 2-4 days each",
+    "Built a reusable Voice Agent block adopted across 6+ customer projects",
+    "Cut request volume 98.7% by replacing 5-second polling with Server-Sent Events",
+    "Fine-tuned Qwen2.5-Coder-1.5B with QLoRA on a free Colab T4 for $0, lifting unseen-database accuracy from 54.6% to 62.4%",
+    "LeetCode Knight, rating 1887, top 4.7% globally",
+    "Shipped GhostWriterAI solo: 5 LangGraph agents, 200+ generations"
+  ],
+  "personal_experiences": [
+    "Reported no gain on subqueries and window functions in my own fine-tune, and published it anyway",
+    "Built an outbound-calling queue where a phrase-based opt-out backstop can only make decisions stricter",
+    "Made an issue-to-PR coding agent that only opens a PR if the full test suite passes, whatever the agent claims"
+  ],
+  "brand_colors": ["#0ea5e9", "#a78bfa"]
+}

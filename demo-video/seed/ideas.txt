@@ -1,0 +1,1 @@
+carousel|On databases the model never saw in training, execution accuracy rose from 54.6% to 62.4% (n=500). It did not help on subqueries or window functions.

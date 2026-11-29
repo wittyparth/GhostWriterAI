@@ -1,0 +1,155 @@
+{
+  "clip": "clips/demo.webm",
+  "fps": 30,
+  "brand": {
+    "bg": "#080c16",
+    "fg": "#ffffff",
+    "accent": "#38bdf8",
+    "font": "Inter, system-ui, sans-serif"
+  },
+  "title": {
+    "headline": "Chatbots write for everyone.",
+    "sub": "GhostWriter writes as you.",
+    "sec": 2.2
+  },
+  "endCard": {
+    "headline": "GhostWriter AI",
+    "cta": "Posts that sound like you \u00b7 ghostwriterai.site",
+    "sec": 3.6
+  },
+  "segments": [
+    {
+      "clipStart": 161.43,
+      "clipEnd": 166.38,
+      "caption": "A plain prompt gives you this",
+      "say": "Ask a chatbot to write about your work, and you get a chatbot preamble, hype words, and emoji bullets.",
+      "zoom": {
+        "cx": 0.27,
+        "cy": 0.35,
+        "scale": 1.12
+      },
+      "narration": "audio/s1.wav",
+      "narrationSec": 7.12
+    },
+    {
+      "clipStart": 1.0,
+      "clipEnd": 8.59,
+      "caption": "Five agents. One voice.",
+      "say": "So I built GhostWriter. Five specialised agents that write as you, not as a chatbot.",
+      "narration": "audio/s2.wav",
+      "narrationSec": 6.58
+    },
+    {
+      "clipStart": 17.91,
+      "clipEnd": 25.29,
+      "caption": "Your history, remembered",
+      "say": "Everything starts with your account, and the history of what you have already written.",
+      "narration": "audio/s3.wav",
+      "narrationSec": 5.47
+    },
+    {
+      "clipStart": 26.19,
+      "clipEnd": 31.82,
+      "caption": "Your brand profile",
+      "say": "Your profile holds your voice, your pillars and your achievements. Every agent reads it.",
+      "narration": "audio/s4.wav",
+      "narrationSec": 6.22
+    },
+    {
+      "clipStart": 32.32,
+      "clipEnd": 43.99,
+      "caption": "Voice DNA, measured",
+      "say": "Paste a few things you have written. It measures your voice: sentence length, how you open, what you never say.",
+      "zoom": {
+        "cx": 0.55,
+        "cy": 0.6,
+        "scale": 1.45
+      },
+      "narration": "audio/s5.wav",
+      "narrationSec": 7.45
+    },
+    {
+      "clipStart": 44.5,
+      "clipEnd": 66.98,
+      "caption": "A week of notes goes in",
+      "say": "Then it plans a series. A week of real notes goes in.",
+      "narration": "audio/s6.wav",
+      "narrationSec": 4.28
+    },
+    {
+      "clipStart": 67.28,
+      "clipEnd": 74.68,
+      "caption": "Four connected posts come out",
+      "say": "Four connected posts come out, each one making the next worth reading.",
+      "zoom": {
+        "cx": 0.56,
+        "cy": 0.55,
+        "scale": 1.3
+      },
+      "narration": "audio/s7.wav",
+      "narrationSec": 5.25
+    },
+    {
+      "clipStart": 74.98,
+      "clipEnd": 93.62,
+      "caption": "Post two: the honest results",
+      "say": "I pick post two. A validator and a strategist check the idea, then interview me.",
+      "narration": "audio/s8.wav",
+      "narrationSec": 6.28
+    },
+    {
+      "clipStart": 94.02,
+      "clipEnd": 101.16,
+      "caption": "Only your facts",
+      "say": "I answer in plain words. Only facts I give it can end up in the post.",
+      "narration": "audio/s9.wav",
+      "narrationSec": 5.35
+    },
+    {
+      "clipStart": 102.4,
+      "clipEnd": 136.07,
+      "caption": "Writer, designer, optimizer",
+      "say": "Writer, designer and optimizer take over, and a grounding check strips anything I never said.",
+      "minSec": 9,
+      "narration": "audio/s10.wav",
+      "narrationSec": 6.85
+    },
+    {
+      "clipStart": 136.47,
+      "clipEnd": 144.58,
+      "caption": "It remembers. Every claim has a receipt.",
+      "say": "And here is the post. It remembers me: it links back to November twenty-sixth, unprompted. Every claim has a receipt, checked against my own words.",
+      "zoom": {
+        "cx": 0.3,
+        "cy": 0.34,
+        "scale": 1.3
+      },
+      "narration": "audio/s11.wav",
+      "narrationSec": 10.72
+    },
+    {
+      "clipStart": 144.78,
+      "clipEnd": 159.79,
+      "caption": "Hooks, score, preview, carousel",
+      "say": "Hooks, a quality score, a LinkedIn preview with my name, and a carousel designed slide by slide.",
+      "narration": "audio/s12.wav",
+      "narrationSec": 7.5
+    },
+    {
+      "clipStart": 166.58,
+      "clipEnd": 174.18,
+      "caption": "Same model. Same idea.",
+      "say": "Same model as the chatbot, same idea. Mine keeps the numbers exact and the limits honest.",
+      "narration": "audio/s13.wav",
+      "narrationSec": 6.88
+    },
+    {
+      "clipStart": 174.92,
+      "clipEnd": 193.71,
+      "caption": "Saved. Explained. Measured.",
+      "say": "Every post is saved with each agent's reasoning, and analytics show the series growing.",
+      "narration": "audio/s14.wav",
+      "narrationSec": 6.17
+    }
+  ]
+}

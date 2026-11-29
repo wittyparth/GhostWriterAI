@@ -1,0 +1,10 @@
+Partha Saradhi Munakala, Full Stack Engineer (AI/ML & LLM systems), Bangalore, about 1 year 4 months experience, IIT (ISM) Dhanbad B.Tech Electrical.
+VERIFIED FACTS ONLY (never invent anything beyond these):
+- Text-to-SQL Specialist: fine-tuned Qwen2.5-Coder-1.5B with QLoRA (LoRA r=16, 18.46M trainable params, about 1.2%), free Colab T4, 594 steps in 26 minutes, $0. Quantized to GGUF (Q4_K_M, F16, Q8_0); demo runs on CPU at about 1.1 s per query.
+- On databases never seen in training, execution accuracy rose from 54.6% to 62.4% (n=500, McNemar p=0.0002). On a real 11-table database (Chinook) 60% to 70%, but only 100 questions so NOT conclusive. Multi-join accuracy 25.9% to 48.1%; schema-linking errors 30 to 13. No gain on subqueries and window functions (reported anyway). Q4 costs about 2 points vs F16, about 3x smaller.
+- ETL: 3 public sources (about 184k rows) to 9,500 training rows; executed every query in SQLite; about a quarter of one dataset's labelled queries did not run; repaired dialect errors with sqlglot; leakage guard; 118 tests; model, dataset, adapter on Hugging Face.
+- Replaced 5-second polling with Server-Sent Events for long-running AI and voice workflows, cutting request volume 98.7%.
+- Outbound-calling queue for real phone calls (scheduling, retries, callback handling): 200+ contacts, 80% of connected calls reached the target outcome (the person agreed to the agent's ask). Voice Agent block reused across 6+ customer projects. Evaluated on 50+ test cases.
+- Post-call: LLM classifier labels outcome, intent, opt-out; deterministic code decides retries and callbacks; a phrase-based opt-out backstop can only make decisions stricter; unit-tested without network.
+- Issue to PR coding agent: labelled GitHub issue triggers an LLM agent in a Fargate sandbox; PR opens only if the full test suite passes (the agent's claim of success is never trusted); hard caps per run: 30 turns, 30 minutes, $20; path-guarded file tools; exactly-once runs via DynamoDB conditional writes.
+- GhostWriterAI: solo, self-funded, 5 LangGraph agents turn an idea into a LinkedIn post, 50+ active users, 200+ generations.
