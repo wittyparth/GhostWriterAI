@@ -114,3 +114,28 @@ secrets/
 *.key
 
 docs
+
+# ==================================
+# Local tooling state
+# ==================================
+.omc/
+.impeccable/
+backend/.impeccable/
+
+# ==================================
+# demo-video: generated / heavy files (source scripts, seed data and docs stay tracked)
+# ==================================
+demo-video/node_modules/
+demo-video/.venv-tts/
+demo-video/out/
+demo-video/public/clips/
+demo-video/public/audio/
+demo-video/linkedin/out/
+demo-video/linkedin/html/
+demo-video/*.webm
+demo-video/*.mp4
+demo-video/*.wav
+# throwaway exploration scripts
+demo-video/explore.mjs
+demo-video/tour.mjs
+demo-video/check.mjs
