@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # PostgreSQL Database
   postgres:
@@ -45,9 +43,10 @@ services:
       - DATABASE_URL=postgresql://linkedin_user:linkedin_password@postgres:5432/linkedin_ai
       - REDIS_URL=redis://redis:6379
       - CHROMADB_PATH=/app/data/chromadb
+    env_file:
+      - ./backend/.env
     volumes:
       - ./backend/data:/app/data
-      - ./backend/.env:/app/.env:ro
     depends_on:
       postgres:
         condition: service_healthy

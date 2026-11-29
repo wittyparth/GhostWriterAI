@@ -26,5 +26,5 @@ RUN mkdir -p /app/data/chromadb
 # The application will read PORT from environment
 EXPOSE 10000
 
-# Run the application - Render sets PORT automatically
-CMD uvicorn src.api.main:app --host 0.0.0.0 --port $PORT
+# Run the application. Use PORT when provided (e.g. Render), otherwise default to 8000.
+CMD uvicorn src.api.main:app --host 0.0.0.0 --port ${PORT:-8000}
